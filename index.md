@@ -74,8 +74,13 @@ permalink: /index.html
         <h4>Professional Updates:</h4>
         <table class="table">
           <tr>
+            <td style="text-align:center; vertical-align: middle;"><b>Dec 2026</b></td>
+            <td>Baby's <a href="https://www.theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors">first quote in the news</a>!! Thank you SO much to Yael Grauer (and The Verge) for taking the time to speak to me about why cryptographer's cared so much about this and how generally underappreciated cryptanalysis is! 
+            </td>
+          </tr>
+          <tr>
             <td style="text-align:center; vertical-align: middle;"><b>Nov 2026</b></td>
-            <td>I'm on my first search committee! Barnard CS is looking to hire for an endowed (open rank) professor position focused on cancer research. Official job posting coming soon!
+            <td>I'm on my first search committee! Barnard CS is looking to hire for an endowed (open rank) professor position focused on cancer research. Official job posting is up!
             </td>
           </tr>
           <tr>
