@@ -37,7 +37,7 @@ permalink: /service.html
 <ul>
   {% for c in site.data.committees.committees %}
   <li>
-    {{ c.title }} (c.start - c.end)
+    {{ c.title }} ({{ c.start }} - {{ c.end }})
   </li>
   {% endfor %}
 </ul>
