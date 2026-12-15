@@ -1,0 +1,8 @@
+course:
+  files:
+    - _layouts/course.html
+    - _data/eysa.yml
+  data_fields:
+    navbar: []
+    calendar:
+      - _includes/schedule.html

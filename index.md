@@ -141,40 +141,9 @@ permalink: /index.html
           </tr>
           </tbody>
         </table>
-        {% assign last_updated = page.last_updated %}
-        <p id="homepage-last-updated" class="small text-muted"{% unless last_updated %} hidden data-revision="{{ site.github.build_revision | default: 'main' | escape }}"{% endunless %}>
-          Last updated <time{% if last_updated %} datetime="{{ last_updated }}"{% endif %}>{% if last_updated %}{{ last_updated | date: '%B %-d, %Y' }}{% endif %}</time>
-        </p>
+        {% include last_updated.html id="homepage-last-updated" %}
         <br><br>
     </div>
-
-{% unless last_updated %}
-<script>
-  (async () => {
-    const label = document.getElementById('homepage-last-updated');
-    const endpoint = new URL('https://api.github.com/repos/eysalee/webpage/commits');
-    endpoint.search = new URLSearchParams({ sha: label.dataset.revision, path: 'index.md', per_page: '1' });
-
-    try {
-      const response = await fetch(endpoint, { credentials: 'omit', referrerPolicy: 'no-referrer' });
-      if (!response.ok) return;
-
-      const [latestCommit] = await response.json();
-      const date = new Date(latestCommit?.commit?.committer?.date);
-      if (Number.isNaN(date.getTime())) return;
-
-      const time = label.querySelector('time');
-      time.dateTime = date.toISOString();
-      time.textContent = new Intl.DateTimeFormat('en-US', {
-        dateStyle: 'long', timeZone: 'America/New_York'
-      }).format(date);
-      label.hidden = false;
-    } catch {
-      // Keep the label hidden when the commit date is unavailable.
-    }
-  })();
-</script>
-{% endunless %}
 
 <script>
   now = new Date();

@@ -2,6 +2,8 @@
 layout: default
 title: Research
 permalink: /research.html
+last_updated_files:
+  - _data/publications.yml
 ---
 
 <div class="container mt-3">
@@ -101,6 +103,7 @@ permalink: /research.html
             </li>
             {% endfor %}
           </ul>
+      {% include last_updated.html id="research-last-updated" spacing="mt-4" %}
       </div>
   </div>
 </div>

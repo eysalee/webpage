@@ -1,0 +1,55 @@
+{% assign last_updated = page.last_updated %}
+{% unless last_updated %}
+  {% assign update_paths = page.path | split: '|' %}
+  {% if page.last_updated_files %}
+    {% assign update_paths = update_paths | concat: page.last_updated_files %}
+  {% endif %}
+  {% assign sources = site.data.page_update_sources[page.layout] %}
+  {% if sources %}
+    {% assign update_paths = update_paths | concat: sources.files %}
+    {% for field in sources.data_fields %}
+      {% assign field_name = field[0] %}
+      {% assign data_key = page[field_name] %}
+      {% if data_key %}
+        {% assign data_path = data_key | prepend: '_data/' | append: '.yml' | split: '|' %}
+        {% assign included_files = field[1] %}
+        {% assign update_paths = update_paths | concat: data_path | concat: included_files %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endunless %}
+<p id="{{ include.id }}" class="small text-muted{% if include.spacing %} {{ include.spacing }}{% endif %}"{% unless last_updated %} hidden data-revision="{{ site.github.build_revision | default: 'main' | escape }}" data-paths="{{ update_paths | jsonify | escape }}"{% endunless %}>
+  Last updated <time{% if last_updated %} datetime="{{ last_updated }}"{% endif %}>{% if last_updated %}{{ last_updated | date: '%B %-d, %Y' }}{% endif %}</time>
+</p>
+{% unless last_updated %}
+<script>
+  (async () => {
+    const label = document.getElementById('{{ include.id }}');
+
+    try {
+      const paths = JSON.parse(label.dataset.paths);
+      const timestamps = await Promise.all(paths.map(async (path) => {
+        const endpoint = new URL('https://api.github.com/repos/eysalee/webpage/commits');
+        endpoint.search = new URLSearchParams({ sha: label.dataset.revision, path, per_page: '1' });
+        const response = await fetch(endpoint, { credentials: 'omit', referrerPolicy: 'no-referrer' });
+        if (!response.ok) throw new Error('Commit lookup failed');
+
+        const [commit] = await response.json();
+        return Date.parse(commit?.commit?.committer?.date);
+      }));
+      const latest = Math.max(...timestamps.filter(Number.isFinite));
+      if (!Number.isFinite(latest)) return;
+
+      const date = new Date(latest);
+      const time = label.querySelector('time');
+      time.dateTime = date.toISOString();
+      time.textContent = new Intl.DateTimeFormat('en-US', {
+        dateStyle: 'long', timeZone: 'America/New_York'
+      }).format(date);
+      label.hidden = false;
+    } catch {
+      // Keep the label hidden when the commit date is unavailable.
+    }
+  })();
+</script>
+{% endunless %}

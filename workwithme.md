@@ -2,6 +2,7 @@
 layout: default
 title: Work With Me
 permalink: /workwithme.html
+last_updated_files: []
 ---
 
 <div class="container mt-3">
@@ -54,4 +55,5 @@ permalink: /workwithme.html
         </ul>
         <li>What is your expectation for how I can contribute?</li>
       </ol> 
+      {% include last_updated.html id="workwithme-last-updated" spacing="mt-4" %}
   </div>

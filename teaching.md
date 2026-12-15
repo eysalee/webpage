@@ -2,6 +2,8 @@
 layout: default
 title: Teaching
 permalink: teaching.html
+last_updated_files:
+  - _data/courses.yml
 ---
 
 <div class="container mt-3">
@@ -54,4 +56,5 @@ permalink: teaching.html
         </li>
       </ul>
       If you would like to work with me, please see this <a href="workwithme.html">page</a> for more information.
+      {% include last_updated.html id="teaching-last-updated" spacing="mt-4" %}
   </div>

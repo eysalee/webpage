@@ -2,6 +2,8 @@
 layout: default
 title: Service
 permalink: /service.html
+last_updated_files:
+  - _data/committees.yml
 ---
 
 <div class="container mt-3">
@@ -55,4 +57,5 @@ permalink: /service.html
   <li>CRYPTO 2025</li>
   <li>CRYPTO 2024</li>
 </ul>
+{% include last_updated.html id="service-last-updated" spacing="mt-4" %}
 </div>
