@@ -4,8 +4,22 @@ email: eylee @ barnard.edu
 description: Assistant Professor of Computer Science at Barnard College
 url: "https://www.eysalee.com"
 
+collections:
+  doodles:
+    output: true
+
+defaults:
+  - scope:
+      path: ""
+      type: doodles
+    values:
+      layout: doodle_post
+      navigation_url: /doodles/
+
 # Exclude these files from the Jekyll build process
 exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+  - crypto_doodles_export
+  - scripts

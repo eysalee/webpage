@@ -1,0 +1,61 @@
+---
+layout: default
+---
+
+{% assign doodles = site.doodles | sort: 'date' | reverse %}
+{% for doodle in doodles %}
+  {% if doodle.url == page.url %}
+    {% unless forloop.first %}
+      {% assign previous_index = forloop.index0 | minus: 1 %}
+      {% assign previous_doodle = doodles[previous_index] %}
+    {% endunless %}
+    {% unless forloop.last %}
+      {% assign next_doodle = doodles[forloop.index] %}
+    {% endunless %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+<div class="container mt-3 mb-5">
+  <article class="doodle-post">
+    <nav class="row no-gutters align-items-center" aria-label="Doodle navigation">
+      <div class="col text-left">
+        {% if previous_doodle %}
+        <a class="btn btn-outline-primary" href="{{ previous_doodle.url | relative_url }}" rel="prev" aria-label="Newer doodle, {{ previous_doodle.title | escape }}" aria-keyshortcuts="ArrowLeft">&larr; Newer</a>
+        {% endif %}
+      </div>
+      <div class="col-auto px-2">
+        <a href="{{ '/doodles/' | relative_url }}">All doodles</a>
+      </div>
+      <div class="col text-right">
+        {% if next_doodle %}
+        <a class="btn btn-outline-primary" href="{{ next_doodle.url | relative_url }}" rel="next" aria-label="Older doodle, {{ next_doodle.title | escape }}" aria-keyshortcuts="ArrowRight">Older &rarr;</a>
+        {% endif %}
+      </div>
+    </nav>
+    <header class="my-4">
+      <h1 class="h2 doodles-heading">{{ page.title | escape }}</h1>
+      <p class="text-muted mb-0">
+        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+      </p>
+    </header>
+    {{ content }}
+  </article>
+</div>
+
+<script>
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (event.defaultPrevented || event.repeat || event.isComposing ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.target?.isContentEditable ||
+        event.target?.closest?.('input, textarea, select, [role="textbox"]')) return;
+
+    const direction = event.key === 'ArrowLeft' ? 'prev' : 'next';
+    const link = document.querySelector('.doodle-post nav a[rel="' + direction + '"]');
+    if (!link) return;
+
+    event.preventDefault();
+    link.click();
+  });
+</script>

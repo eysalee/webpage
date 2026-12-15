@@ -40,3 +40,44 @@ a:hover {
 hr {
 	background-color:#398ec9;
 }
+
+.doodles-heading {
+  font-family: 'Roboto', sans-serif;
+}
+
+.doodles-archive-light,
+.professional-updates > tbody > tr:nth-child(odd) {
+  background-color: #f4f4f4;
+}
+
+.doodles-archive-blue,
+.professional-updates > tbody > tr:nth-child(even) {
+  background-color: #e3f0fa;
+}
+
+.doodles-archive-entry > a {
+  color: #0056b3;
+}
+
+.doodles-archive-images {
+  display: block;
+}
+
+.doodles-archive-images img,
+.doodle-post img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.doodles-archive-images img + img {
+  margin-top: 0.75rem;
+}
+
+.doodle-post {
+  max-width: 52rem;
+}
+
+.doodle-post figcaption {
+  margin-top: 0.5rem;
+}

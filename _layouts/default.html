@@ -9,15 +9,15 @@
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
 
   <link href="https://fonts.googleapis.com/css?family=Raleway|Roboto:500" rel="stylesheet">
-  <link href="styles.css" rel="stylesheet">
+  <link href="{{ '/styles.css' | relative_url }}" rel="stylesheet">
 
-  <title>{{ site.title }} | {{ page.title }}</title>
-  <link rel="icon" type="image/png" href="images/serious.PNG">
+  <title>{{ site.title | escape }} | {{ page.title | escape }}</title>
+  <link rel="icon" type="image/png" href="{{ '/images/serious.PNG' | relative_url }}">
 </head>
 <body>
 
 <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #398ec9;">
-  <a class="navbar-brand" href="index.html">Eysa Lee</a>
+  <a class="navbar-brand" href="{{ '/index.html' | relative_url }}">Eysa Lee</a>
   <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
     <span class="navbar-toggler-icon"></span>
   </button>
@@ -26,7 +26,7 @@
     <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
       {% for item in site.data.navigation %}
       <li class="nav-item">
-        <a class="nav-link{% if page.url == item.url %} active{% endif %}" href="{{ item.url }}" >{{ item.title }}</a>
+        <a class="nav-link{% if page.url == item.url or page.navigation_url == item.url %} active{% endif %}" href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
       </li>
       {% endfor %}
     </ul>
