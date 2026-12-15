@@ -64,16 +64,21 @@ permalink: /index.html
         <br>
         <b>How to pronounce my name:</b>
         My name is pronounced like Lisa without the "L" or Isa like <a href="https://www.nick.com/info-page/2azwci/isa-the-iguana">"Isa the Iguana" from Dora the Explorer</a> (unfortunately I do not know any cool facts about the rainforest... but I did once disappoint a small child by not being an iguana).
-        <br>
+        <!-- <br>
         <br>
         <b>Misc:</b>
-        In my spare time, I enjoy <a href="https://cryptodoodles.wordpress.com/">doodling</a>, as evident by the <a href="https://github.com/eysalee/alice-and-bobs">Alice and Bob characters</a> in my presentations.
+        In my spare time, I enjoy <a href="/doodles/">doodling</a>, as evident by the <a href="https://github.com/eysalee/alice-and-bobs">Alice and Bob characters</a> in my presentations. -->
         <br>
         <br>
         <br>
         <h4>Professional Updates:</h4>
         <table class="table professional-updates">
           <tbody>
+            <tr>
+            <td style="text-align:center; vertical-align: middle;"><b>Dec 2026</b></td>
+            <td>Not so much a "professional" update, but I've finally moved <a href="/doodles">crypto_doodles to my website</a> :)
+            </td>
+          </tr>
           <tr>
             <td style="text-align:center; vertical-align: middle;"><b>Dec 2026</b></td>
             <td>Baby's <a href="https://www.theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors">first quote in the news</a>!! Thank you SO much to Yael Grauer (and The Verge) for taking the time to speak to me about why cryptographer's cared so much about this and how generally underappreciated cryptanalysis is! 
