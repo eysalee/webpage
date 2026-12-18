@@ -1,0 +1,17 @@
+---
+title: Efficiency
+date: '2024-04-04T12:00:00+01:00'
+permalink: "/doodles/2024/04/04/efficiency/"
+images:
+- "/doodles/2024-04-04-efficiency.png"
+alt_text: It's all relative
+---
+
+<figure>
+  {% assign comic_url = page.images[0] | relative_url %}
+  {% assign default_alt = page.title | prepend: 'Comic for ' %}
+  <a href="{{ comic_url }}">
+    <img src="{{ comic_url }}" alt="{{ page.alt_text | default: default_alt | escape }}">
+  </a>
+  <figcaption>It's all relative</figcaption>
+</figure>

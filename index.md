@@ -41,16 +41,18 @@ permalink: /index.html
       <br>
         I generally try to stay on top of emails, but somethings things get lost in my inbox (especially while traveling). If you don't hear back within a week, feel free to send a follow-up. I kindly request you refrain from overuse of generative AI in emails to me.
         <br>
-        <br>
-        <b>Interested in working with me?</b> Please see this <a href="workwithme.html">page</a> for more information. 
+        <!-- <br>
+        <b>Interested in working with me?</b> Please see this <a href="workwithme.html">page</a> for more information.  -->
         <br>For those applying to the CS PhD program at Columbia for Fall 2027, <span style="color:#DC143C;">I unfortunately do not have funding to admit any PhD students</span>.
         <br><br>
+        {% if site.data.courses.current %}
         <h5>Quick Links to Current Courses ({{ site.data.courses.current.semester }}):</h5>
         <ul>
           {% for offering in site.data.courses.current.offerings %}
         <li><a href="{{ offering.url }}">{{ offering.course_number }}</a> ({{ offering.title }})</li>
         {% endfor %}
         </ul>
+        {% endif %}
         {% if site.data.courses.upcoming.semester %}
         <h5>Quick Links to Upcoming Courses ({{ site.data.courses.upcoming.semester }}):</h5>
         <ul>

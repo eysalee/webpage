@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'date'
 require 'digest'
 require 'optparse'
 require 'tempfile'
@@ -7,8 +8,18 @@ require 'time'
 require 'yaml'
 
 alt_text = nil
+post_date = nil
 options = OptionParser.new do |parser|
-  parser.banner = 'Usage: ruby scripts/new_doodle.rb [--alt TEXT] IMAGE "Post title"'
+  parser.banner = 'Usage: ruby scripts/new_doodle.rb [--date YYYY-MM-DD] [--alt TEXT] IMAGE "Post title"'
+  parser.on('--date YYYY-MM-DD', 'Set the post date (defaults to today)') do |value|
+    unless value.match?(/\A\d{4}-\d{2}-\d{2}\z/)
+      raise OptionParser::InvalidArgument, 'expected YYYY-MM-DD'
+    end
+
+    post_date = Date.iso8601(value)
+  rescue Date::Error
+    raise OptionParser::InvalidArgument, 'expected a valid calendar date'
+  end
   parser.on('--alt TEXT', 'Describe the comic for screen readers') { |text| alt_text = text.strip }
   parser.on('-h', '--help', 'Show usage') do
     puts parser
@@ -37,7 +48,7 @@ slug = title.unicode_normalize(:nfkd).gsub(/\p{Mn}/, '').downcase
 slug = slug.gsub(/[^a-z0-9]+/, '-').delete_prefix('-')[0, 100].delete_suffix('-')
 slug = "doodle-#{Digest::SHA256.hexdigest(title)[0, 12]}" if slug.empty?
 
-date = Time.now
+date = post_date ? Time.local(post_date.year, post_date.month, post_date.day, 12) : Time.now
 basename = "#{date.strftime('%Y-%m-%d')}-#{slug}"
 image_path = "doodles/#{basename}#{extension}"
 post_path = "_doodles/#{basename}.html"

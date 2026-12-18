@@ -4,6 +4,7 @@ title: Teaching
 permalink: teaching.html
 last_updated_files:
   - _data/courses.yml
+  - _data/advising.yml
 ---
 
 <div class="container mt-3">
@@ -16,13 +17,15 @@ last_updated_files:
         {% endfor %}
       </ul>
       {% endif %}
+      {% if site.data.courses.current %}
       <h5>Current</h5>
       <ul>
         {% for offering in site.data.courses.current.offerings %}
         <li>{{ site.data.courses.current.semester }}: <a href="{{ offering.url }}">{{ offering.course_number }}</a> ({{ offering.title }})</li>
         {% endfor %}
       </ul>
-        <h5>Previous</h5>
+      {% endif %}
+      <h5>Previous</h5>
       <ul>
         {% for offering in site.data.courses.previous %}
         <li>{{ offering.course_number }} ({{ offering.title }}): 
@@ -41,20 +44,33 @@ last_updated_files:
       <ul>
         <li>Undergraduate Students:
           <ul>
-            <!-- <li>Harita Suresh (Barnard), Spring 2027 - Present</li> -->
-            <li>Ruby Chang (Columbia), Fall 2025 - Present</li>
-            <li>Tony Fields (Columbia), Fall 2025 - Present</li>
-            <li>Rohan Jangama (UT Austin), Summer 2026 (Visiting Student)</li>
-            <li>Trish Nguyen (Barnard), Summer 2026 (SRI)</li>
-            <li>Elizabeth Wei (NYU), Summer 2025 (Cyber NYC REU)</li>
+          {% for student in site.data.advising.undergrads %}
+            <li>{{ student.name }} ({{ student.affiliation }}), 
+              {% if student.start %}
+              {{ student.start }} - {% if student.end %}{{ student.end }}{% else %}Present{% endif %}
+              {% else %}
+              {{ student.term }}
+              {% endif %}
+              {% if student.program %} ({{ student.program }}){% endif %}
+            </li>
+          {% endfor %}
           </ul>
         </li>
         <li>Master's Students:
           <ul>
-            <li>Giancarlo Pacenza (Columbia), Summer 2026 - Present</li>
+          {% for student in site.data.advising.masters %}
+            <li>{{ student.name }} ({{ student.affiliation }}), 
+              {% if student.start %}
+              {{ student.start }} - {% if student.end %}{{ student.end }}{% else %}Present{% endif %}
+              {% else %}
+              {{ student.term }}
+              {% endif %}
+              {% if student.program %} ({{ student.program }}){% endif %}
+            </li>
+          {% endfor %}
           </ul>
         </li>
       </ul>
-      If you would like to work with me, please see this <a href="workwithme.html">page</a> for more information.
+      <!-- If you would like to work with me, please see this <a href="workwithme.html">page</a> for more information. -->
       {% include last_updated.html id="teaching-last-updated" spacing="mt-4" %}
   </div>

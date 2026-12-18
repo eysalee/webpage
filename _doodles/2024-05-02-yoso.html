@@ -1,0 +1,15 @@
+---
+title: YOSO
+date: '2024-05-02T12:00:00+01:00'
+permalink: "/doodles/2024/05/02/yoso/"
+images:
+- "/doodles/2024-05-02-yoso.png"
+---
+
+<figure>
+  {% assign comic_url = page.images[0] | relative_url %}
+  {% assign default_alt = page.title | prepend: 'Comic for ' %}
+  <a href="{{ comic_url }}">
+    <img src="{{ comic_url }}" alt="{{ page.alt_text | default: default_alt | escape }}">
+  </a>
+</figure>

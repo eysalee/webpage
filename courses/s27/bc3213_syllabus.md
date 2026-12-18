@@ -70,13 +70,11 @@ There is a <b>required recitation section</b> for this class on Fridays. Exact t
   <p>Any requests for regrades of assignments must be received within 2 weeks after the grade was received.  If you request a regrade, we reserve the right to lower your grade if, upon re-review of your assignment, the original grading was found to be too generous.  Any requests for regrades after this timeframe will not be considered.</p>
 
 <h5>Late Policy</h5>
-  <p>Assignments may be submitted up to 5 days after the deadline for a penalty: 
+  <p>Assignments may be submitted up to 3 days after the deadline for a penalty: 
   <ul>
     <li>Less than 24 hours: 5% deduction</li>
     <li>Between 1 and 2 days: 10% deduction</li>
     <li>Between 2 and 3 days: 15% deduction</li>
-    <li>Between 3 and 4 days: 20% deduction</li>
-    <li>Between 4 and 5 days: 25% deduction</li>
   </ul>
-  Assignments submitted 5 days or more after the deadline will receive no credit.
+  Assignments submitted 3 days or more after the deadline will receive no credit.
   The lowest homework assignment will be dropped.</p>

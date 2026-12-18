@@ -8,8 +8,10 @@ permalink: /doodles/
   <!-- <h1 class="h2 doodles-heading">crypto_doodles</h1> -->
   <h3>crypto_doodles: Cryptography through comics and jokes.</h3>
 
-  <!-- <h5>About</h5> -->
-  <p>Back in 2019, I made a semi-anonymous Twitter account called crypto_doodles to post fun little cryptography-related jokes and comments. After leaving Twitter, I experimented with posting on different sites. At the end of 2026, I finally got around to moving the doodles to my personal website. Please enjoy.</p>
+ 
+  <p><h5>About</h5> Back in 2019, I made a semi-anonymous Twitter account called crypto_doodles to post fun little cryptography-related jokes and comments. After leaving Twitter, I experimented with posting on different sites (WordPress, BlueSky, even Instagram...). At the end of 2026, I finally got around to making a dedicated space for doodles to my personal website.</p> 
+  <p>Date for posts before the move to my personal website may be slightly off since I'm trying to estimate based on when they were posted or downloaded onto my computer.</p>
+  <p>Please enjoy.</p>
 
   {% assign posts = site.doodles | sort: 'date' | reverse %}
   {% assign years = posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
