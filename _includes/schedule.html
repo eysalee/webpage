@@ -9,9 +9,9 @@
       <tr>
         <th style="width: 80px;">Week</th>
         <th style="width: 80px;">Date</th>
-        <th style="width: 500px;">Topic</th>
+        <th style="width: 500px;">Lecture</th>
         {% if calendar_data.lab %}
-        <th style="width: 300px;">Lab</th>
+        <th style="width: 300px;">{{ calendar_data.lab.category }}</th>
         {% endif %}
         <th style="width: 250px;">Homeworks</th>
         <th style="width: 250px;">Due Dates</th>
@@ -19,12 +19,26 @@
     </thead>  
     {% for week in calendar_data.weeks %}
     {% capture row_class %}{% cycle 'background-color:#ffffff;', 'background-color:#f4f6f8;' %}{% endcapture %}
-    {% for entry in week.lectures %}
+    {% assign entries = week.lectures %}
+    {% if calendar_data.lab and week.lab %}
+      {% assign entries = entries | concat: week.lab %}
+    {% endif %}
+    {% for entry in entries %}
     <tr style="{{ row_class }}">
       {% if forloop.first %}
-      <td style="text-align:center; vertical-align: middle;" {% if week.lectures.size > 1 %}rowspan="{{ week.lectures.size }}"{% endif %}>{{ week.index }}</td>
+      <td style="text-align:center; vertical-align: middle;" {% if entries.size > 1 %}rowspan="{{ entries.size }}"{% endif %}>{{ week.index }}</td>
       {% endif %}
         <td>{{ entry.date }}</td>
+        {% if forloop.index > week.lectures.size %}
+        <td>-</td>
+        <td>
+          {% if entry.nolab %}
+            <em class="text-muted">No {{ calendar_data.lab.category }}</em>
+          {% else %}
+            {{ calendar_data.lab.category }} {{ entry.num }}{% if entry.topic %} - {{ entry.topic }}{% endif %}
+          {% endif %}
+        </td>
+        {% else %}
         <td>
           {% if entry.topic %}
           {% if entry.lec_num %}{{ entry.lec_num }} - {% endif %}{{ entry.topic }}
@@ -39,14 +53,7 @@
           <em class="text-muted">Academic Holiday</em>
           {% endif %}
         </td>
-        {% if calendar_data.lab %}
-          {% if entry.lab %}
-          <td>{{ calendar_data.lab.category }} {{ entry.lab.num }} - {{ entry.lab.topic }}</td>
-          {% else %}
-            {% if entry.nolab %}
-              <td class="text-muted"><em>No {{ calendar_data.lab.category }}</em></td>
-            {% endif %}
-          {% endif %}
+        {% if calendar_data.lab %}<td></td>{% endif %}
         {% endif %}
         <td>
           {% if entry.hw %}
@@ -80,7 +87,7 @@
             {% endfor %}
           {% endif %}
         </td>
-    {% endfor %}
     </tr>
+    {% endfor %}
     {% endfor %}
       </table></p>

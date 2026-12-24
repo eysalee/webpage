@@ -31,8 +31,8 @@ logistics:
 <p>
 There are <b>no required textbooks</b> for this course. For optional additional reading, the recommended textbooks for this course are:
 <ul>
-  <li>Scheinerman, Edward R. <em>Mathematics: A Discrete Introduction</em>(3rd edition, ISBN 9780840049421)</li>
-  <li>Kenneth H. Rosen,<em>Discrete Mathematics and Its Applications</em>(8th edition, ISBN 9781259731280)</li>
+  <li>Edward R. Scheinerman, <em>Mathematics: A Discrete Introduction</em> (3rd edition, ISBN 9780840049421)</li>
+  <li>Kenneth H. Rosen, <em>Discrete Mathematics and Its Applications</em> (8th edition, ISBN 9781259731280)</li>
 </ul>
 There will not be any assignments or assigned readings from the text, but they are useful references for understanding the material.</p>
 

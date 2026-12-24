@@ -1,3 +1,8 @@
+:root {
+  --stripe-gray: #f4f4f4;
+  --stripe-blue: #e3f0fa;
+}
+
 body {
 	font-family: 'Raleway', sans-serif;
 	width: 100%;
@@ -47,12 +52,20 @@ hr {
 
 .doodles-archive-light,
 .professional-updates > tbody > tr:nth-child(odd) {
-  background-color: #f4f4f4;
+  background-color: var(--stripe-gray);
 }
 
 .doodles-archive-blue,
 .professional-updates > tbody > tr:nth-child(even) {
-  background-color: #e3f0fa;
+  background-color: var(--stripe-blue);
+}
+
+body:has(.doodle-post-light) {
+  background-color: var(--stripe-gray);
+}
+
+body:has(.doodle-post-blue) {
+  background-color: var(--stripe-blue);
 }
 
 .doodles-archive-entry > a {

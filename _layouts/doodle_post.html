@@ -5,6 +5,7 @@ layout: default
 {% assign doodles = site.doodles | sort: 'date' | reverse %}
 {% for doodle in doodles %}
   {% if doodle.url == page.url %}
+    {% assign background_parity = forloop.index0 | modulo: 2 %}
     {% unless forloop.first %}
       {% assign previous_index = forloop.index0 | minus: 1 %}
       {% assign previous_doodle = doodles[previous_index] %}
@@ -17,7 +18,7 @@ layout: default
 {% endfor %}
 
 <div class="container mt-3 mb-5">
-  <article class="doodle-post">
+  <article class="doodle-post {% if background_parity == 1 %}doodle-post-blue{% else %}doodle-post-light{% endif %}">
     <nav class="row no-gutters align-items-center" aria-label="Doodle navigation">
       <div class="col text-left">
         {% if previous_doodle %}
