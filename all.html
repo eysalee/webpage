@@ -1,0 +1,11 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Home</title>
+  <script>location.replace({{ '/' | relative_url | jsonify }} + location.search + location.hash);</script>
+  <meta http-equiv="refresh" content="0; url={{ '/' | relative_url }}">
+</head>
+<body><a href="{{ '/' | relative_url }}">Home</a></body>
+</html>

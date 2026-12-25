@@ -15,6 +15,14 @@ permalink: /doodles/
 
   {% assign posts = site.doodles | sort: 'date' | reverse %}
   {% assign years = posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
+  <nav class="d-flex flex-wrap align-items-baseline mt-3" aria-label="Jump to year">
+    <h5 class="mr-3 mb-0">Jump to year</h5>
+    {% for year in years %}
+    <a class="mr-3 py-1" href="#doodles-{{ year.name }}">{{ year.name }} ({{ year.items | size }})</a>
+    {% endfor %}
+    <button type="button" id="random-doodle" class="btn btn-link ml-auto border-0 px-0 py-1" hidden>Give me a random doodle</button>
+  </nav>
+
   {% for year in years %}
   <section class="mt-4" aria-labelledby="doodles-{{ year.name }}">
     <h3 id="doodles-{{ year.name }}" >{{ year.name }}</h3>
@@ -35,6 +43,20 @@ permalink: /doodles/
       </li>
       {% endfor %}
     </ul>
+    <div class="text-right"><a class="ml-auto pl-2 text-nowrap" href="#top">Back to top</a></div>
   </section>
   {% endfor %}
 </div>
+
+<script>
+  (() => {
+    const links = document.querySelectorAll('.doodles-archive-entry > a');
+    const button = document.getElementById('random-doodle');
+    if (!links.length) return;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const index = Math.floor(Math.random() * links.length);
+      window.location.assign(links[index].href);
+    });
+  })();
+</script>

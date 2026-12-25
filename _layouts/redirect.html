@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ page.title | escape }}</title>
+  <link rel="canonical" href="{{ page.target | absolute_url }}">
+  <meta http-equiv="refresh" content="0; url={{ page.target | relative_url }}">
+</head>
+<body><a href="{{ page.target | relative_url }}">{{ page.title | escape }}</a></body>
+</html>

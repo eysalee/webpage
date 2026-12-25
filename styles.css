@@ -94,3 +94,81 @@ body:has(.doodle-post-blue) {
 .doodle-post figcaption {
   margin-top: 0.5rem;
 }
+
+.updates-scroll {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.updates-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.updates-list {
+  display: flex;
+}
+
+.updates-scroll {
+  flex: 1;
+  min-width: 0;
+}
+
+.updates-track {
+  position: relative;
+  width: 14px;
+  margin-left: 4px;
+  border-radius: 7px;
+  background: #e2edf5;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.updates-track > div {
+  position: absolute;
+  inset-inline: 2px;
+  border-radius: 5px;
+  background: #367aaa;
+  cursor: grab;
+}
+
+.updates-track:active > div {
+  background: #20567d;
+  cursor: grabbing;
+}
+
+.updates-scroll .professional-updates {
+  margin-bottom: 0;
+}
+
+.main-photo {
+  cursor: pointer;
+}
+
+.home-section :is(h1, h2, h3, h4) {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.home-section h1 {
+  font-size: 2rem;
+}
+
+.home-section h2 {
+  margin: 2rem 0 1rem;
+  font-size: 1.875rem;
+}
+
+.home-section h3 {
+  margin: 1.25rem 0 .5rem;
+  font-size: 1.375rem;
+}
+
+.home-section h4 {
+  margin: 1rem 0 .5rem;
+  font-size: 1.125rem;
+}
+
+.home-section :is(h2, h3) + :is(h3, h4) {
+  margin-top: 0;
+}

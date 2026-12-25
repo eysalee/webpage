@@ -25,7 +25,10 @@ layout: default
         <a class="btn btn-outline-primary" href="{{ previous_doodle.url | relative_url }}" rel="prev" aria-label="Newer doodle, {{ previous_doodle.title | escape }}" aria-keyshortcuts="ArrowLeft">&larr; Newer</a>
         {% endif %}
       </div>
-      <div class="col-auto px-2">
+      <div class="col-auto px-1">
+        <button type="button" class="btn btn-outline-primary" id="random-doodle" hidden>Random</button>
+      </div>
+      <div class="col-12 order-last text-center mt-2">
         <a href="{{ '/doodles/' | relative_url }}">Back to all doodles</a>
       </div>
       <div class="col text-right">
@@ -45,6 +48,20 @@ layout: default
 </div>
 
 <script>
+  (() => {
+    const urls = [
+      {% for doodle in doodles %}
+        {% unless doodle.url == page.url %}{{ doodle.url | relative_url | jsonify }},{% endunless %}
+      {% endfor %}
+    ];
+    if (!urls.length) return;
+    const button = document.getElementById('random-doodle');
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      window.location.assign(urls[Math.floor(Math.random() * urls.length)]);
+    });
+  })();
+
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     if (event.defaultPrevented || event.repeat || event.isComposing ||
