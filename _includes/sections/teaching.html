@@ -1,5 +1,5 @@
 <div class="container mt-3">
-      <h2>Courses</h2>
+      <h2 class="courses-heading">Courses</h2>
       {% if site.data.courses.upcoming.semester %}
       <h3>Upcoming</h3>
       <ul>
@@ -27,37 +27,30 @@
         </li>
         {% endfor %}
         </ul>
-      <h2>Students</h2>
-      I'm very happy to have had the opportunity to work with students on research projects while at Barnard. Students I've supervised include:
-      <ul>
-        <li>Undergraduate Students:
-          <ul>
-          {% for student in site.data.advising.undergrads %}
-            <li>{{ student.name }} ({{ student.affiliation }}), 
-              {% if student.start %}
-              {{ student.start }} - {% if student.end %}{{ student.end }}{% else %}Present{% endif %}
-              {% else %}
-              {{ student.term }}
-              {% endif %}
-              {% if student.program %} ({{ student.program }}){% endif %}
+      <h2 class="students-heading">Students</h2>
+      <p>
+      I'm very happy to have had the opportunity to work with students on research projects while at Barnard, including those listed below.</p>
+      {% assign groups = "undergrads,masters" | split: "," %}
+      {% for group in groups %}
+        <h4>{% if group == "undergrads" %}Undergraduate{% else %}Master's{% endif %} Students</h4>
+        <ul>
+          {% for student in site.data.advising[group] %}
+            <li>
+              <div class="student-row">
+                {% assign student_url = student.url | strip %}
+                <span>{% if student_url != empty %}<a href="{{ student_url | escape }}">{{ student.name }}</a>{% else %}{{ student.name }}{% endif %} ({{ student.affiliation }}{% if student.now and student.now != empty %} → {{ student.now }}{% endif %})</span>
+                <span>
+                  {% if student.start %}
+                    {{ student.start }} - {{ student.end | default: "Present" }}
+                  {% else %}
+                    {{ student.term }}
+                  {% endif %}
+                  {% if student.program %} ({{ student.program }}){% endif %}
+                </span>
+              </div>
             </li>
           {% endfor %}
-          </ul>
-        </li>
-        <li>Master's Students:
-          <ul>
-          {% for student in site.data.advising.masters %}
-            <li>{{ student.name }} ({{ student.affiliation }}), 
-              {% if student.start %}
-              {{ student.start }} - {% if student.end %}{{ student.end }}{% else %}Present{% endif %}
-              {% else %}
-              {{ student.term }}
-              {% endif %}
-              {% if student.program %} ({{ student.program }}){% endif %}
-            </li>
-          {% endfor %}
-          </ul>
-        </li>
-      </ul>
+        </ul>
+      {% endfor %}
       <!-- If you would like to work with me, please see this <a href="workwithme.html">page</a> for more information. -->
   </div>

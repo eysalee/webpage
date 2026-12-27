@@ -19,7 +19,7 @@
   {% endif %}
 {% endunless %}
 <p id="{{ include.id }}" class="small text-muted{% if include.spacing %} {{ include.spacing }}{% endif %}"{% unless last_updated %} hidden data-revision="{{ site.github.build_revision | default: 'main' | escape }}" data-paths="{{ update_paths | jsonify | escape }}"{% endunless %}>
-  Last updated <time{% if last_updated %} datetime="{{ last_updated }}"{% endif %}>{% if last_updated %}{{ last_updated | date: '%B %-d, %Y' }}{% endif %}</time>
+  Last updated <time{% if last_updated %} datetime="{{ last_updated }}"{% endif %}>{% if last_updated %}{{ last_updated | date: '%B %-d, ' }}<span class="updated-year">{{ last_updated | date: '%Y' }}</span>{% endif %}</time>
 </p>
 {% unless last_updated %}
 <script>
@@ -43,9 +43,13 @@
       const date = new Date(latest);
       const time = label.querySelector('time');
       time.dateTime = date.toISOString();
-      time.textContent = new Intl.DateTimeFormat('en-US', {
+      const formatted = new Intl.DateTimeFormat('en-US', {
         dateStyle: 'long', timeZone: 'America/New_York'
       }).format(date);
+      const year = document.createElement('span');
+      year.className = 'updated-year';
+      year.textContent = formatted.slice(-4);
+      time.replaceChildren(formatted.slice(0, -4), year);
       label.hidden = false;
     } catch {
       // Keep the label hidden when the commit date is unavailable.

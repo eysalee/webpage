@@ -11,11 +11,11 @@
         <img src="images/me.jpg" alt="Main website photo" title="Show next photo" class="main-photo img-fluid w-100">
       </div>
       <div id="About Me" class="col-6">
-      	<h1>Eysa Lee</h1>
-      	Email: {{ site.data.eysa.email }}
+        <h1>Eysa Lee<span class="retro-only">'s Home Page</span></h1>
+        <span class="retro-mail" aria-hidden="true"></span>Email: {{ site.data.eysa.email }}
       	<br>
         <div>
-          <a href="resources/CV.pdf">CV</a>
+          <a href="resources/CV.pdf"><span class="retro-disk" aria-hidden="true"></span>CV</a>
 -
           <a href="https://dblp.org/pid/202/3137">dblp</a>
 -
@@ -55,16 +55,16 @@
         {% endfor %}
       </ul>
         {% endif %}
-        <b>Office Hours:</b> {{ site.data.eysa.office_hours }} ({{ site.data.eysa.office_location }}) or by appointment
+        <span class="retro-chair" aria-hidden="true"></span><b>Office Hours:</b> {{ site.data.eysa.office_hours }} ({{ site.data.eysa.office_location }}) or by appointment
         <br>
         <br>
-        <b>How to pronounce my name:</b>
+        <span class="retro-iguana" aria-hidden="true"></span><b>How to pronounce my name:</b>
         My name is pronounced like Lisa without the "L" or Isa like <a href="https://www.nick.com/info-page/2azwci/isa-the-iguana">"Isa the Iguana" from Dora the Explorer</a> (unfortunately I do not know any cool facts about the rainforest... but I did once disappoint a small child by not being an iguana).
         <!-- <br>
         <br>
         <b>Misc:</b>
         In my spare time, I enjoy <a href="/doodles/">doodling</a>, as evident by the <a href="https://github.com/eysalee/alice-and-bobs">Alice and Bob characters</a> in my presentations. -->
-        <h2>Professional Updates</h2>
+        <h2 class="updates-heading"><span class="retro-only retro-new" aria-hidden="true">NEW!</span>Professional Updates</h2>
         <div class="updates-list mb-3">
         <div id="updates" class="updates-scroll" role="region" aria-label="Professional updates" tabindex="0">
         <table class="table professional-updates">

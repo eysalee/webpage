@@ -1,5 +1,5 @@
 <div class="container mt-3">
-<h2>Service</h2>
+<h2 class="service-heading">Service</h2>
 <h3>Program Committees</h3>
 <h4>Conferences</h4>
 <ul>
@@ -27,6 +27,14 @@
   <li>2019: Eurocrypt, CRYPTO, TCC, AFT</li>
   <li>2018: CRYPTO</li>
 </ul>
+{% if site.data.committees.professional_leadership.size > 0 %}
+<h3>Professional Leadership</h3>
+<ul>
+  {% for role in site.data.committees.professional_leadership %}
+  <li>{{ role.title | escape }}{% if role.start %} ({{ role.start }}{% if role.end %} - {{ role.end }}{% endif %}){% endif %}</li>
+  {% endfor %}
+</ul>
+{% endif %}
 <h3>Committees</h3>
 <ul>
   {% for c in site.data.committees.committees %}

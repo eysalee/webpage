@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192">
+  <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".026 .042" numOctaves="4" stitchTiles="stitch" result="clouds"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".39" stitchTiles="stitch" result="grain"/>
+    <feComposite in="clouds" in2="grain" operator="arithmetic" k2=".72" k3=".28"/>
+    <feColorMatrix values=".18 0 0 0 .68
+                           .18 0 0 0 .69
+                           .18 0 0 0 .73
+                           0   0 0 0 1"/>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#paper)"/>
+</svg>
