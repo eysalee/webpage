@@ -220,7 +220,8 @@ body:has(.doodle-post-blue) {
 .retro body {
   --stripe-gray: transparent;
   --stripe-blue: transparent;
-  background: #c4c6d0 url("images/retro-glass.svg") repeat;
+  background: linear-gradient(#ffffff59, #ffffff59),
+              #ff99d6 url("images/retro-glass.svg") repeat;
   color: black;
   font: 16px/1.3 "Times New Roman", Times, serif;
 }
@@ -245,14 +246,14 @@ body:has(.doodle-post-blue) {
 .retro .navbar .navbar-nav a:link,
 .retro .navbar .navbar-nav a:visited,
 .retro body a:visited {
-  color: #0000aa;
+  color: #17006a;
   text-decoration: underline;
 }
 
 .retro .navbar .navbar-nav a:visited,
-.retro body a:visited { color: #551a8b; }
+.retro body a:visited { color: #540039; }
 .retro .navbar .navbar-nav a:active,
-.retro body a:active { color: red; }
+.retro body a:active { color: #600017; }
 
 .retro .navbar {
   background: transparent !important;
@@ -351,18 +352,20 @@ body:has(.doodle-post-blue) {
     animation: welcome-scroll 15s linear -7.5s infinite;
   }
 
-  .retro .welcome-marquee:is(:hover, :focus) span {
+/*  .retro .welcome-marquee:is(:hover, :focus) span {
     animation-play-state: paused;
-  }
+  }*/
 }
 
 @keyframes welcome-scroll {
   from { transform: translateX(calc(50vw + 50%)); }
   to { transform: translateX(calc(-50vw - 50%)); }
 }
-.retro .text-muted { color: #373744 !important; }
+.funding-notice { color: #dc143c; }
+.retro .funding-notice { color: #600017; font-weight: bold; }
+.retro .text-muted { color: #282034 !important; }
 .retro .home-section + .home-section { width: 100%; }
-.retro .home-section h2 { color: #000066; }
+.retro .home-section h2 { color: #200036; }
 .retro .home-section h2::before {
   content: "";
   display: inline-block;
@@ -405,7 +408,7 @@ body:has(.doodle-post-blue) {
 @keyframes orbit { to { transform: translateX(-32px); } }
 @keyframes new-label { 50% { transform: rotate(5deg) scale(1.12); } }
 
-.retro :is(.retro-mail, .retro-disk, .retro-chair, .retro-iguana),
+.retro :is(.retro-mail, .retro-glasses, .retro-chair, .retro-iguana),
 .retro .home-section #Research h2::before {
   display: inline-block;
   vertical-align: middle;
@@ -417,18 +420,21 @@ body:has(.doodle-post-blue) {
 .retro .retro-mail {
   width: 24px;
   height: 18px;
+  background-color: white;
   background-image: url("images/retro-mail.svg");
 }
 
-.retro .retro-disk {
-  width: 18px;
+.retro .retro-glasses {
+  width: 32px;
   height: 18px;
-  background-image: url("images/retro-disk.svg");
+  background-color: white;
+  background-image: url("images/retro-glasses.svg");
 }
 
 .retro .home-section #Research h2::before {
   width: 33px;
   height: 26px;
+  background-color: white;
   background-image: url("images/retro-bulb.png");
   border: none;
   box-shadow: none;
@@ -441,7 +447,7 @@ body:has(.doodle-post-blue) {
   width: 33px;
   height: 26px;
   vertical-align: middle;
-  background: url("images/retro-book.png") center / contain no-repeat;
+  background: white url("images/retro-book.png") center / contain no-repeat;
   image-rendering: pixelated;
   border: none;
   box-shadow: none;
@@ -458,29 +464,24 @@ body:has(.doodle-post-blue) {
 .retro .retro-chair {
   width: 52px;
   height: 34px;
+  background-color: white;
   background-image: url("images/retro-chair.png");
 }
 
 .retro .retro-iguana {
   width: 65px;
   height: 30px;
+  background-color: white;
   background-image: url("images/retro-iguana.png");
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .retro .retro-mail { animation: mail-wiggle 1.5s ease-in-out infinite; }
   .retro .home-section #Research h2::before { background-image: url("images/retro-bulb.gif"); }
   .retro .home-section h2.service-heading::before { background-image: url("images/retro-papers.gif"); }
   .retro .home-section h2.students-heading::before { background-image: url("images/retro-cap.gif"); }
   .retro .home-section h2.courses-heading::before { background-image: url("images/retro-book.gif"); }
   .retro .retro-chair { background-image: url("images/retro-chair.gif"); }
   .retro .retro-iguana { background-image: url("images/retro-iguana.gif"); }
-}
-
-@keyframes mail-wiggle {
-  15%, 35% { transform: translateY(-3px) rotate(-12deg); }
-  25%, 45% { transform: translateY(-3px) rotate(12deg); }
-  60% { transform: none; }
 }
 
 .retro .updated-year { display: none; }
@@ -493,5 +494,134 @@ body:has(.doodle-post-blue) {
   height: 21px;
   margin-right: 10px;
   vertical-align: middle;
-  background: url("images/retro-folders.svg") center / contain no-repeat;
+  background: white url("images/retro-folders.svg") center / contain no-repeat;
+}
+
+/* Intentionally black on black, with a visible way out. */
+html.dark-mode,
+html.dark-mode body,
+html.dark-mode body .text-muted,
+html.dark-mode body .navbar,
+html.dark-mode body *:not(:where(.cursor-sparkle)),
+html.dark-mode body *:not(:where(.cursor-sparkle))::before,
+html.dark-mode body *::after {
+  background: black !important;
+  color: black !important;
+  border-color: black !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+
+html.dark-mode .main-photo {
+  filter: grayscale(100%) brightness(65%);
+}
+
+html.dark-mode .style-toggle,
+html.dark-mode .navbar-toggler {
+  display: none;
+}
+
+html.dark-mode #dark-toggle {
+  color: white !important;
+  border-color: white !important;
+}
+
+#ghost-counter { display: none; }
+
+html.dark-mode #ghost-counter {
+  display: block;
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  color: white !important;
+  font: bold 16px monospace;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#ghost { display: none; }
+#ghost.vanished {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 450ms ease-out 350ms, visibility 0s 800ms;
+}
+
+html.dark-mode #ghost {
+  display: block;
+  position: fixed;
+  z-index: 1000;
+  top: 40vh;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  border: 0;
+  background: url("images/retro-ghost-cat.png") center / contain no-repeat !important;
+  cursor: pointer;
+}
+
+html.dark-mode #ghost.vanished {
+  background-image: url("images/retro-ghost-surprised.png") !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.dark-mode #ghost {
+    animation: ghost-crossing 16s linear -4s infinite, ghost-bob 2s ease-in-out infinite alternate;
+  }
+
+  html.dark-mode #ghost.vanished {
+    animation-name: ghost-crossing, ghost-bob, ghost-startle;
+    animation-duration: 16s, 2s, 350ms;
+    animation-delay: -4s, 0s, 0s;
+    animation-iteration-count: infinite, infinite, 1;
+  }
+}
+
+@keyframes ghost-startle {
+  35% { margin-top: -7px; }
+  75% { margin-top: 1px; }
+}
+
+@keyframes ghost-crossing {
+  from { transform: translateX(50vw); }
+  to { transform: translateX(calc(-50vw - 100%)); }
+}
+
+@keyframes ghost-bob {
+  from { translate: 0 -16px; }
+  to { translate: 0 16px; }
+}
+
+.cursor-sparkle { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.retro, .dark-mode) .cursor-sparkle {
+    display: block;
+    position: fixed;
+    z-index: 1100;
+    pointer-events: none;
+    width: 14px;
+    height: 14px;
+    margin: -7px;
+    filter: drop-shadow(1px 1px #732278);
+    animation: sparkle-fall 550ms ease-out forwards;
+  }
+}
+
+.cursor-sparkle::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: currentColor;
+  clip-path: polygon(43% 0, 57% 0, 57% 29%, 71% 29%, 71% 43%, 100% 43%,
+    100% 57%, 71% 57%, 71% 71%, 57% 71%, 57% 100%, 43% 100%, 43% 71%,
+    29% 71%, 29% 57%, 0 57%, 0 43%, 29% 43%, 29% 29%, 43% 29%);
+}
+
+@keyframes sparkle-fall {
+  0% { transform: scale(.4); }
+  25% { transform: translateY(3px) scale(1); opacity: 1; }
+  100% { transform: translateY(24px) scale(.1); opacity: 0; }
 }

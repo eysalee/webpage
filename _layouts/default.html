@@ -32,6 +32,7 @@
   <div class="ml-auto order-lg-last d-flex align-items-center">
     {% include retro-globe.html %}
     <button type="button" class="style-toggle btn btn-sm btn-outline-light" hidden>Go retro</button>
+    <button type="button" id="dark-toggle" class="btn btn-sm btn-outline-light ml-2" hidden>Dark mode</button>
   </div>
   <div class="collapse navbar-collapse" id="navbarSupportedContent">
     <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
@@ -48,6 +49,8 @@
   </div>
 </nav>
 
+<button type="button" id="ghost" aria-label="Make the ghost disappear briefly"></button>
+<output id="ghost-counter" aria-live="polite">ghost catch counter: 0</output>
 
 <main>
   {{ content }}
@@ -64,6 +67,51 @@
       String(Math.floor(Math.random() * 1000000)).padStart(6, '0');
     const buttons = document.querySelectorAll('.style-toggle');
     const classes = document.documentElement.classList;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sparkleColors = ['#fff', '#ffef45', '#ff48b0', '#91ffff'];
+    let lastSparkle = -Infinity;
+    document.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || reducedMotion.matches ||
+          !(classes.contains('retro') || classes.contains('dark-mode')) ||
+          event.timeStamp - lastSparkle < 32) return;
+      lastSparkle = event.timeStamp;
+      const star = document.createElement('span');
+      star.className = 'cursor-sparkle';
+      star.setAttribute('aria-hidden', 'true');
+      star.style.left = event.clientX + 'px';
+      star.style.top = event.clientY + 'px';
+      star.style.color = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+      document.body.appendChild(star);
+      setTimeout(() => star.remove(), 600);
+    });
+    const darkButton = document.getElementById('dark-toggle');
+    const ghost = document.getElementById('ghost');
+    const counter = document.getElementById('ghost-counter');
+    let catches = 0;
+    let ghostTimer;
+    function updateGhostSpeed() {
+      const crossing = ghost.getAnimations().find(animation => animation.animationName === 'ghost-crossing');
+      if (crossing) crossing.updatePlaybackRate(1 + catches * 0.2);
+    }
+    ghost.addEventListener('click', () => {
+      if (ghost.classList.contains('vanished')) return;
+      counter.textContent = 'ghost catch counter: ' + (++catches);
+      ghost.classList.add('vanished');
+      clearTimeout(ghostTimer);
+      ghostTimer = setTimeout(() => {
+        ghost.style.top = `calc(90px + (100vh - 210px) * ${Math.random()})`;
+        updateGhostSpeed();
+        ghost.classList.remove('vanished');
+      }, 2000);
+    });
+    darkButton.hidden = false;
+    darkButton.addEventListener('click', () => {
+      clearTimeout(ghostTimer);
+      ghost.classList.remove('vanished');
+      const dark = classes.toggle('dark-mode');
+      if (dark) updateGhostSpeed();
+      darkButton.textContent = dark ? '💡 turn lights on' : 'Dark mode';
+    });
     function updateLabels() {
       const label = classes.contains('retro') ? 'Go modern' : 'Go retro';
       buttons.forEach(button => { button.textContent = label; });

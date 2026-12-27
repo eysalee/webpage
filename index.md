@@ -16,7 +16,7 @@ last_updated_files:
 ---
 
 <div class="welcome-marquee" tabindex="0">
-  <span>Welcome to my Home Page!</span>
+  <span>Welcome to my Academic Website!</span>
 </div>
 
 <section class="home-section" id="index" aria-label="About">

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 18" shape-rendering="crispEdges">
+  <defs>
+    <g id="lens">
+      <path fill="#38251b" d="M4 0h6v1h2v2h1v2h1v4h-1v2h-1v2h-2v1H4v-1H2v-2H1V9H0V5h1V3h1V1h2z"/>
+      <path fill="#b47e34" d="M4 1h6v1h2v3h1v4h-1v2h-2v2H4v-2H2V9H1V5h1V3h2z"/>
+      <path fill="#cce8ef" d="M5 2h4v1h2v2h1v4h-1v2H9v1H5v-1H3V9H2V5h1V3h2z"/>
+      <path fill="white" d="M5 3h3v1H6v2H4v2H3V5h2zM8 7h1v2H7V8h1z"/>
+    </g>
+  </defs>
+  <path fill="#38251b" d="M0 9V4h2V2h4v2H3v2H2v3zm32 0V4h-2V2h-4v2h3v2h1v3zM13 8h2V7h2v1h2v3h-2V9h-2v2h-2z"/>
+  <use href="#lens" x="1" y="3"/>
+  <use href="#lens" x="17" y="3"/>
+</svg>
