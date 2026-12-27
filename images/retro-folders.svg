@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 14" shape-rendering="crispEdges">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #cover { animation: open-folder 2.4s steps(2) infinite; }
+    }
+    @keyframes open-folder {
+      0%, 20%, 100% { transform: translateY(-2px); }
+      45%, 75% { transform: translateY(0); }
+    }
+  </style>
+  <path fill="#30251c" d="M5 0h6v1h8v1h1v9H4V1h1z"/>
+  <path fill="#eaa129" d="M5 1h6v1h8v8H5z"/>
+  <path fill="#fff38b" d="M5 2h5v1h9v1H5z"/>
+  <path fill="#30251c" d="M1 3h6v1h8v1h1v8H0V4h1z"/>
+  <path fill="#eea52e" d="M1 4h5v1h9v7H1z"/>
+  <path fill="#fff" d="M3 6h11v6H3z"/>
+  <path fill="#919db0" d="M4 7h6v1H4z"/>
+  <path fill="#30251c" d="M0 13h16v1H0z"/>
+  <path fill="#ffd657" d="M1 10h14v3H1z"/>
+  <g id="cover">
+    <path fill="#30251c" d="M2 8h16v2h-1v2h-1v1H0v-1h1v-2h1z"/>
+    <path fill="#ffda5c" d="M3 9h14v1h-1v2h-1v1H1v-1h1v-2h1z"/>
+    <path fill="#fff7a3" d="M3 9h14v1H3z"/>
+    <path fill="#ce8020" d="M2 12h13v1H2z"/>
+  </g>
+</svg>

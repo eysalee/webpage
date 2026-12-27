@@ -191,6 +191,7 @@ body:has(.doodle-post-blue) {
 
 /* Classic academic homepage */
 .retro-counter,
+.welcome-marquee,
 .retro-only,
 .retro-globe,
 .retro-section,
@@ -320,6 +321,45 @@ body:has(.doodle-post-blue) {
 .retro .style-toggle:active { border-style: inset; }
 
 .retro .retro-only { display: inline; }
+
+.retro .welcome-marquee {
+  display: block;
+  overflow: hidden;
+  padding: .4em 0;
+  color: navy;
+  font: bold italic clamp(1.2rem, 4.8vw, 2.625rem)/1.25 "Times New Roman", serif;
+  text-align: center;
+  text-shadow: 2px 2px white;
+}
+
+.welcome-marquee span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.welcome-marquee span::before,
+.welcome-marquee span::after {
+  content: "★";
+  margin: 0 .5em;
+  color: gold;
+  font-style: normal;
+  text-shadow: 1px 1px #80400a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .retro .welcome-marquee span {
+    animation: welcome-scroll 15s linear -7.5s infinite;
+  }
+
+  .retro .welcome-marquee:is(:hover, :focus) span {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes welcome-scroll {
+  from { transform: translateX(calc(50vw + 50%)); }
+  to { transform: translateX(calc(-50vw - 50%)); }
+}
 .retro .text-muted { color: #373744 !important; }
 .retro .home-section + .home-section { width: 100%; }
 .retro .home-section h2 { color: #000066; }
@@ -416,7 +456,7 @@ body:has(.doodle-post-blue) {
 }
 
 .retro .retro-chair {
-  width: 34px;
+  width: 52px;
   height: 34px;
   background-image: url("images/retro-chair.png");
 }
@@ -445,3 +485,13 @@ body:has(.doodle-post-blue) {
 
 .retro .updated-year { display: none; }
 .retro time:has(.updated-year)::after { content: "1998"; }
+
+.retro .quick-links-heading::before {
+  content: "";
+  display: inline-block;
+  width: 40px;
+  height: 28px;
+  margin-right: 10px;
+  vertical-align: middle;
+  background: url("images/retro-folders.svg") center / contain no-repeat;
+}

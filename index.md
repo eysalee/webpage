@@ -15,6 +15,10 @@ last_updated_files:
   - _data/committees.yml
 ---
 
+<div class="welcome-marquee" tabindex="0">
+  <span>Welcome to my Home Page!</span>
+</div>
+
 <section class="home-section" id="index" aria-label="About">
   {% include sections/index.html %}
 </section>
