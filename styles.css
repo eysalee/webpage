@@ -489,8 +489,8 @@ body:has(.doodle-post-blue) {
 .retro .quick-links-heading::before {
   content: "";
   display: inline-block;
-  width: 40px;
-  height: 28px;
+  width: 30px;
+  height: 21px;
   margin-right: 10px;
   vertical-align: middle;
   background: url("images/retro-folders.svg") center / contain no-repeat;
