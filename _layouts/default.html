@@ -30,9 +30,9 @@
   </button>
 
   <div class="ml-auto order-lg-last d-flex align-items-center">
-    {% include retro-globe.html %}
-    <button type="button" class="style-toggle btn btn-sm btn-outline-light" hidden>Go retro</button>
-    <button type="button" id="dark-toggle" class="btn btn-sm btn-outline-light ml-2" hidden>Dark mode</button>
+    <label for="style-toggle" class="mb-0" aria-hidden="true">{% include retro-globe.html %}</label>
+    <button type="button" id="style-toggle" class="style-toggle btn btn-sm btn-outline-light" hidden>💾 Go retro</button>
+    <button type="button" id="dark-toggle" class="btn btn-sm btn-outline-light ml-2" hidden>🌑 Dark mode</button>
   </div>
   <div class="collapse navbar-collapse" id="navbarSupportedContent">
     <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
@@ -91,7 +91,7 @@
     let ghostTimer;
     function updateGhostSpeed() {
       const crossing = ghost.getAnimations().find(animation => animation.animationName === 'ghost-crossing');
-      if (crossing) crossing.updatePlaybackRate(1 + catches * 0.2);
+      if (crossing) crossing.updatePlaybackRate(1 + catches * 0.4);
     }
     ghost.addEventListener('click', () => {
       if (ghost.classList.contains('vanished')) return;
@@ -109,11 +109,14 @@
       clearTimeout(ghostTimer);
       ghost.classList.remove('vanished');
       const dark = classes.toggle('dark-mode');
+      for (const link of document.links) {
+        link.inert = dark;
+      }
       if (dark) updateGhostSpeed();
-      darkButton.textContent = dark ? '💡 turn lights on' : 'Dark mode';
+      darkButton.textContent = dark ? '💡 turn lights on' : '🌑 Dark mode';
     });
     function updateLabels() {
-      const label = classes.contains('retro') ? 'Go modern' : 'Go retro';
+      const label = classes.contains('retro') ? 'Go modern' : '💾 Go retro';
       buttons.forEach(button => { button.textContent = label; });
     }
     function toggleStyle() {

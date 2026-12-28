@@ -16,7 +16,8 @@ last_updated_files:
 ---
 
 <div class="welcome-marquee" tabindex="0">
-  <span>Welcome to my Academic Website!</span>
+  <span class="rainbow">{% include rainbow.html text="Welcome to my Academic Website!" %}</span>
+  <span class="ghost-message">{% include rainbow.html text="Happy Halloween!" %}</span>
 </div>
 
 <section class="home-section" id="index" aria-label="About">

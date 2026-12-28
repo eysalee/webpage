@@ -1,7 +1,7 @@
 <div class="container mt-3">
-<h2 class="service-heading">Service</h2>
-<h3>Program Committees</h3>
-<h4>Conferences</h4>
+<h2 class="service-heading"><span class="rainbow">{% include rainbow.html text="Service" %}</span></h2>
+<h3 class="rainbow">{% include rainbow.html text="Program Committees" %}</h3>
+<h4 class="rainbow">{% include rainbow.html text="Conferences" %}</h4>
 <ul>
   {% for c in site.data.committees.conferences %}
   <li>
@@ -9,7 +9,7 @@
   </li>
   {% endfor %}
 </ul>
-<h4>Workshops</h4>
+<h4 class="rainbow">{% include rainbow.html text="Workshops" %}</h4>
 <ul>
   {% for w in site.data.committees.workshops %}
   <li>
@@ -17,7 +17,7 @@
   </li>
   {% endfor %}
 </ul>
-<h4>External Reviews</h4>
+<h4 class="rainbow">{% include rainbow.html text="External Reviews" %}</h4>
 <ul>
   <li>2025: CRYPTO</li>
   <li>2024: Eurocrypt</li>
@@ -28,14 +28,14 @@
   <li>2018: CRYPTO</li>
 </ul>
 {% if site.data.committees.professional_leadership.size > 0 %}
-<h3>Professional Leadership</h3>
+<h3 class="rainbow">{% include rainbow.html text="Professional Leadership" %}</h3>
 <ul>
   {% for role in site.data.committees.professional_leadership %}
   <li>{{ role.title | escape }}{% if role.start %} ({{ role.start }}{% if role.end %} - {{ role.end }}{% endif %}){% endif %}</li>
   {% endfor %}
 </ul>
 {% endif %}
-<h3>Committees</h3>
+<h3 class="rainbow">{% include rainbow.html text="Committees" %}</h3>
 <ul>
   {% for c in site.data.committees.committees %}
   <li>
@@ -43,7 +43,7 @@
   </li>
   {% endfor %}
 </ul>
-<h3>Event Organization</h3>
+<h3 class="rainbow">{% include rainbow.html text="Event Organization" %}</h3>
 <ul>
   {% for w in site.data.committees.organizer %}
   <li>
@@ -51,7 +51,7 @@
   </li>
   {% endfor %}
 </ul>
-<h3>Rump Sessions Chaired</h3>
+<h3 class="rainbow">{% include rainbow.html text="Rump Sessions Chaired" %}</h3>
 <ul>
   <li>CRYPTO 2026</li>
   <li>CRYPTO 2025</li>

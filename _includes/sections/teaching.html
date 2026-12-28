@@ -1,7 +1,7 @@
 <div class="container mt-3">
-      <h2 class="courses-heading">Courses</h2>
+      <h2 class="courses-heading"><span class="rainbow">{% include rainbow.html text="Courses" %}</span></h2>
       {% if site.data.courses.upcoming.semester %}
-      <h3>Upcoming</h3>
+      <h3 class="rainbow">{% include rainbow.html text="Upcoming" %}</h3>
       <ul>
         {% for offering in site.data.courses.upcoming.offerings %}
         <li>{{ site.data.courses.upcoming.semester }}: <a href="{{ offering.url }}">{{ offering.course_number }}</a> ({{ offering.title }})</li>
@@ -9,14 +9,14 @@
       </ul>
       {% endif %}
       {% if site.data.courses.current %}
-      <h3>Current</h3>
+      <h3 class="rainbow">{% include rainbow.html text="Current" %}</h3>
       <ul>
         {% for offering in site.data.courses.current.offerings %}
         <li>{{ site.data.courses.current.semester }}: <a href="{{ offering.url }}">{{ offering.course_number }}</a> ({{ offering.title }})</li>
         {% endfor %}
       </ul>
       {% endif %}
-      <h3>Previous</h3>
+      <h3 class="rainbow">{% include rainbow.html text="Previous" %}</h3>
       <ul>
         {% for offering in site.data.courses.previous %}
         <li>{{ offering.course_number }} ({{ offering.title }}): 
@@ -27,12 +27,13 @@
         </li>
         {% endfor %}
         </ul>
-      <h2 class="students-heading">Students</h2>
+      <h2 class="students-heading"><span class="rainbow">{% include rainbow.html text="Students" %}</span></h2>
       <p>
       I'm very happy to have had the opportunity to work with students on research projects while at Barnard, including those listed below.</p>
       {% assign groups = "undergrads,masters" | split: "," %}
       {% for group in groups %}
-        <h4>{% if group == "undergrads" %}Undergraduate{% else %}Master's{% endif %} Students</h4>
+        {% capture subheading %}{% if group == "undergrads" %}Undergraduate{% else %}Master's{% endif %} Students{% endcapture %}
+        <h4 class="rainbow">{% include rainbow.html text=subheading %}</h4>
         <ul>
           {% for student in site.data.advising[group] %}
             <li>

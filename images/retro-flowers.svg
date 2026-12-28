@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" shape-rendering="crispEdges">
+  <defs>
+    <g id="daisy">
+      <path fill="#92205f" d="M5 1h6v1h1v3h2v1h1v5h-1v1h-3v2h-1v1H6v-1H5v-2H2v-1H1V6h1V5h3V2h1V1z"/>
+      <path fill="currentColor" d="M6 2h4v1h1v3h2v1h1v3h-1v1h-3v2H9v1H7v-1H6v-2H3v-1H2V7h1V6h3z"/>
+      <path fill="#fff" d="M6 3h3v1H7v1H6zM3 7h2v1H3z"/>
+      <path fill="#c65b17" d="M6 5h4v1h1v4h-1v1H6v-1H5V6h1z"/>
+      <path fill="#ffe642" d="M6 6h4v4H6z"/>
+      <path fill="white" d="M6 6h2v1H6z"/>
+    </g>
+  </defs>
+  <path fill="#fff0fa" stroke="#e15b9c" d="M.5.5h47v47H.5z M15.5 15.5v17h17v-17z" fill-rule="evenodd"/>
+  <g color="#ff87c8">
+    <use href="#daisy"/><use href="#daisy" x="32"/>
+    <use href="#daisy" y="32"/><use href="#daisy" x="32" y="32"/>
+  </g>
+  <g color="white">
+    <use href="#daisy" x="16"/><use href="#daisy" x="16" y="32"/>
+    <use href="#daisy" y="16"/><use href="#daisy" x="32" y="16"/>
+  </g>
+</svg>

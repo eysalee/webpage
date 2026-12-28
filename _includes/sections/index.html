@@ -1,17 +1,10 @@
-<div class="container mt-3 d-block d-sm-none">
+<div class="container mt-3">
     <div class="row">
-      <div class="col-5 d-block d-sm-none">
+      <div class="col-5 mb-3 mb-md-0">
         <img src="images/me.jpg" alt="Main website photo" title="Show next photo" class="main-photo img-fluid w-100">
       </div>
-    </div>
-  </div>
-  <div class="container mt-3">
-    <div class="row">
-      <div class="col-5 d-none d-sm-block">
-        <img src="images/me.jpg" alt="Main website photo" title="Show next photo" class="main-photo img-fluid w-100">
-      </div>
-      <div id="About Me" class="col-6">
-        <h1>Eysa Lee<span class="retro-only">'s Home Page</span></h1>
+      <div id="About Me" class="col-12 col-md-6">
+        <h1><span class="modern-name">Eysa Lee</span><span class="retro-only rainbow">{% include rainbow.html text="Eysa Lee's Home Page" %}</span></h1>
         <span class="retro-mail" aria-hidden="true"></span>Email: {{ site.data.eysa.email }}
       	<br>
         <div>
@@ -40,7 +33,8 @@
         <br>For those applying to the CS PhD program at Columbia for Fall 2027, <span class="funding-notice">I unfortunately do not have funding to admit any PhD students</span>.
         <br><br>
         {% if site.data.courses.current %}
-        <h3 class="quick-links-heading">Quick Links to Current Courses ({{ site.data.courses.current.semester }})</h3>
+        {% capture subheading %}Quick Links to Current Courses ({{ site.data.courses.current.semester }}){% endcapture %}
+        <h3 class="rainbow quick-links-heading">{% include rainbow.html text=subheading %}</h3>
         <ul>
           {% for offering in site.data.courses.current.offerings %}
         <li><a href="{{ offering.url }}">{{ offering.course_number }}</a> ({{ offering.title }})</li>
@@ -48,23 +42,24 @@
         </ul>
         {% endif %}
         {% if site.data.courses.upcoming.semester %}
-        <h3 class="quick-links-heading">Quick Links to Upcoming Courses ({{ site.data.courses.upcoming.semester }})</h3>
+        {% capture subheading %}Quick Links to Upcoming Courses ({{ site.data.courses.upcoming.semester }}){% endcapture %}
+        <h3 class="rainbow quick-links-heading">{% include rainbow.html text=subheading %}</h3>
         <ul>
         {% for offering in site.data.courses.upcoming.offerings %}
         <li><a href="{{ offering.url }}">{{ offering.course_number }}</a> ({{ offering.title }})</li>
         {% endfor %}
       </ul>
         {% endif %}
-        <span class="retro-chair" aria-hidden="true"></span><b>Office Hours:</b> {{ site.data.eysa.office_hours }} ({{ site.data.eysa.office_location }}) or by appointment
+        <span class="retro-chair" aria-hidden="true"></span><b class="rainbow">{% include rainbow.html text="Office Hours:" %}</b> {{ site.data.eysa.office_hours }} ({{ site.data.eysa.office_location }}) or by appointment
         <br>
         <br>
-        <span class="retro-iguana" aria-hidden="true"></span><b>How to pronounce my name:</b>
+        <span class="retro-iguana" aria-hidden="true"></span><b class="rainbow">{% include rainbow.html text="How to pronounce my name:" %}</b>
         My name is pronounced like Lisa without the "L" or Isa like <a href="https://www.nick.com/info-page/2azwci/isa-the-iguana">"Isa the Iguana" from Dora the Explorer</a> (unfortunately I do not know any cool facts about the rainforest... but I did once disappoint a small child by not being an iguana).
         <!-- <br>
         <br>
         <b>Misc:</b>
         In my spare time, I enjoy <a href="/doodles/">doodling</a>, as evident by the <a href="https://github.com/eysalee/alice-and-bobs">Alice and Bob characters</a> in my presentations. -->
-        <h2 class="updates-heading"><span class="retro-only retro-new" aria-hidden="true">NEW!</span>Professional Updates</h2>
+        <h2 class="updates-heading"><span class="retro-only retro-new" aria-hidden="true">NEW!</span><span class="rainbow">{% include rainbow.html text="Professional Updates" %}</span></h2>
         <div class="updates-list mb-3">
         <div id="updates" class="updates-scroll" role="region" aria-label="Professional updates" tabindex="0">
         <table class="table professional-updates">

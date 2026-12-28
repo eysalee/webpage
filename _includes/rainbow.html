@@ -1,0 +1,1 @@
+{% assign rainbow_letters = include.text | split: "" %}{% for letter in rainbow_letters %}{% if letter == " " %} {% else %}<b>{{ letter }}</b>{% endif %}{% endfor %}
