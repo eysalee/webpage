@@ -361,9 +361,10 @@ html.retro.dark-mode .ghost-message b:nth-child(3n+1) { color: #aaa !important; 
 html.retro.dark-mode .ghost-message b:nth-child(3n+2) { color: white !important; }
 
 .rainbow b { font-weight: inherit; }
+.retro .rainbow { text-shadow: 2px 2px white; }
 .retro .rainbow b:nth-child(7n+1) { color: #dc0035; }
 .retro .rainbow b:nth-child(7n+2) { color: #e85800; }
-.retro .rainbow b:nth-child(7n+3) { color: #ffdf00; text-shadow: 1px 1px #80400a; }
+.retro .rainbow b:nth-child(7n+3) { color: #ffdf00; }
 .retro .rainbow b:nth-child(7n+4) { color: #00843d; }
 .retro .rainbow b:nth-child(7n+5) { color: #005bff; }
 .retro .rainbow b:nth-child(7n+6) { color: #4300a3; }
@@ -375,7 +376,6 @@ html.retro.dark-mode .ghost-message b:nth-child(3n+2) { color: white !important;
   margin: 0 .5em;
   color: gold;
   font-style: normal;
-  text-shadow: 1px 1px #80400a;
 }
 
 .welcome-marquee .ghost-message::before,
