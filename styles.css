@@ -308,10 +308,6 @@ body:has(.doodle-post-blue) {
 
 .retro .modern-name { display: none; }
 .retro #index h1 { margin-top: 0; }
-.retro .main-photo {
-  border: 8px solid pink;
-  border-image: url("images/retro-hearts.svg") 16 / 16px / 8px round;
-}
 .retro .professional-updates td { padding: .25em .5em; }
 .retro .updates-track { display: none; }
 .retro .updates-scroll { scrollbar-width: auto; }
