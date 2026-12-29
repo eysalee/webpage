@@ -14,30 +14,9 @@ h2, h5 {
 	font-family: 'Roboto', sans-serif;
 }
 
-.vertical-align {
-  display: flex;
-  align-items: center;
-}
-
 table, th, td {
-	/*font-size: 17px;*/
 	padding: 8px 0px 8px 0px;
 	border: none;
-}
-
-tr.bordered {
-    border-bottom: 1px solid #000;
-}
-
-.date {
-	width:140px;
-}
-
-.tableContent {
-	background-repeat: no-repeat;
-	background-position: left bottom;
-	/*background-color: lightgray;*/
-	padding: 36px 18px 36px 18px;
 }
 
 a:hover {
@@ -388,10 +367,6 @@ html.retro.dark-mode .ghost-message b:nth-child(3n+2) { color: white !important;
   .retro .welcome-marquee span {
     animation: welcome-scroll 15s linear -7.5s infinite;
   }
-
-/*  .retro .welcome-marquee:is(:hover, :focus) span {
-    animation-play-state: paused;
-  }*/
 }
 
 @keyframes welcome-scroll {

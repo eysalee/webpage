@@ -44,7 +44,12 @@
       </p>
 
     
-      <p><b>Lectures:</b> {{ page.logistics.time }}, {{ page.logistics.location }}</p>
+      {% assign logistics = page.logistics %}
+      {% if page.course_page %}
+        {% assign course_page = site.pages | where: "path", page.course_page | first %}
+        {% assign logistics = course_page.logistics | default: page.logistics %}
+      {% endif %}
+      <p><b>Lectures:</b> {{ logistics.time }}, {{ logistics.location }}</p>
 
 
       {{ content }}

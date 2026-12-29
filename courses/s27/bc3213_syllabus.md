@@ -5,9 +5,7 @@ navbar: s27_3213_nav
 course:
   title: "COMS BC3213"
   semester: "Spring 2027"
-logistics:
-  time: "Monday/Wednesday 2:40-3:55"
-  location: Location TBA
+course_page: "courses/s27/bc3213.md"
 ---
 
 <h4>Course Description</h4>
@@ -47,7 +45,7 @@ There is a <b>required recitation section</b> for this class on Fridays. Exact t
   As a general guideline, assignments are weighted as follows:
   <ul>
     <li>
-      <b>Homework</b> (30%):  There will be weekly written homework assignments. Homework assignments may be typed or handwritten. If you submit a scan of a handwritten document it must be legible. We will not grade assignments that we cannot read! Solutions must be written individually. You may not use generative AI for your assignments.
+      <b>Homework</b> (30%):  There will be weekly written homework assignments. Homework assignments may be typed or handwritten. If you submit a scan of a handwritten document it must be legible. We will not grade assignments that we cannot read! Solutions must be written individually. You may use AI for help with formatting, but you may not use generative AI to solve assignment problems.
     </li>
     <li><b>Midterm</b> (30%): The first exam will cover material from the first half of the course.</li>
     <li><b>Final Exam</b> (30%): The final exam is non-cumulative and will cover material from teh second half of the course.</li>
@@ -62,7 +60,7 @@ There is a <b>required recitation section</b> for this class on Fridays. Exact t
 
 <h5>Generative AI Policy</h5>
 <p>
-  <b><span style="color:#DC143C;">The use of generative AI for assignments is prohibited in this class</span></b>. You may use AI as a study tool to find practice problems or explain concepts, but you should not be using AI to solve homework assignments for you.
+  <b>Unless otherwise stated on the assignment, <span style="color:#DC143C;">the use of generative AI for assignments is prohibited in this class</span></b>. You may use AI for help formatting LaTeX or as a study tool to find practice problems or explain concepts, but you should not be using AI to solve homework assignments for you.
   <b>It is also always forbidden to incorporate any substantive portion of an AI resource's output into your answers</b>, even if you paraphrase it or rewrite it in your own words. If you think that the instructor might refuse to perform a certain task for you or answer a certain question during office hours, then you should definitely not be asking an AI resource to perform the same task or answer the same question.
 </p>
 
